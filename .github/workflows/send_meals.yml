@@ -1,1 +1,41 @@
+name: Daily MHC Dining Notifications
 
+on:
+  schedule:
+    # Times are in UTC (EST is UTC-5)
+    - cron: '30 12 * * *'  # 7:30 AM EST (Breakfast)
+    - cron: '0 15 * * *'   # 10:00 AM EST (Lunch)
+    - cron: '0 21 * * *'   # 4:00 PM EST (Dinner)
+  workflow_dispatch:
+
+jobs:
+  send-meal-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine Meal Period & Run Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+        run: |
+          HOUR=$(date -u +%H)
+          if [ "$HOUR" -lt 14 ]; then
+            export MEAL_PERIOD="Breakfast"
+          elif [ "$HOUR" -lt 19 ]; then
+            export MEAL_PERIOD="Lunch"
+          else
+            export MEAL_PERIOD="Dinner"
+          fi
+          python agent.py

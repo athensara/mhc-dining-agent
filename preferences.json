@@ -1,0 +1,13 @@
+{
+    "user_name": "Sneha",
+    "allergens": ["beef"],
+    "avoid": ["cold", "heavy cream"],
+    "dietary_goals": "High protein, balanced veggies, clean energy for classes",
+    "favorites": ["Asian flavors", "potato", "roasted vegetables", "chicken"],
+    "vibe_prompts": [
+      "healthiest/easiest choice",
+      "something warm and comforting",
+      "high protein + carbs combo"
+    ]
+  }
+  
